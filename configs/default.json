@@ -1,0 +1,52 @@
+{
+  "preprocessing": {
+    "steps": [
+      "normalize_unicode",
+      "strip_html",
+      "remove_urls",
+      "remove_emails",
+      "lowercase",
+      "remove_punctuation",
+      "normalize_whitespace"
+    ]
+  },
+  "tokenizer": {
+    "type": "bpe",
+    "vocab_size": 8000
+  },
+  "classifier": {
+    "pretrained_model": "bert-base-uncased",
+    "num_labels": 2,
+    "max_length": 512,
+    "dropout": 0.1,
+    "learning_rate": 2e-5,
+    "epochs": 3,
+    "batch_size": 16
+  },
+  "ner": {
+    "embedding_dim": 128,
+    "hidden_dim": 256,
+    "num_tags": 9,
+    "num_layers": 2,
+    "dropout": 0.3
+  },
+  "sentiment": {
+    "embedding_dim": 128,
+    "hidden_dim": 256,
+    "num_classes": 3,
+    "num_layers": 2,
+    "dropout": 0.3
+  },
+  "summarizer": {
+    "extractive_ratio": 0.3,
+    "seq2seq_emb_dim": 256,
+    "seq2seq_hidden_dim": 512
+  },
+  "word2vec": {
+    "embedding_dim": 100,
+    "window_size": 5,
+    "min_count": 5,
+    "num_negatives": 5,
+    "epochs": 5
+  }
+}
